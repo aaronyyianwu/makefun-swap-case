@@ -1,8 +1,4 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-const name = readdirSync("/input").find((f) => f.endsWith(".in")) as string;
-const data = readFileSync("/input/" + name);
-for (let i = 0; i < data.length; i++) {
-  const b = data[i];
-  if ((b >= 65 && b <= 90) || (b >= 97 && b <= 122)) data[i] = b ^ 32;
-}
-writeFileSync("/output/" + name.slice(0, -3) + ".out", data);
+import{readdirSync as r,readFileSync as f,writeFileSync as w}from"node:fs";
+const n=r("/input").find(x=>x.endsWith(".in"))as string,d=f("/input/"+n);
+for(let i=0;i<d.length;i++){const b=d[i]|32;if(b>96&&b<123)d[i]^=32}
+w("/output/"+n.slice(0,-3)+".out",d);
